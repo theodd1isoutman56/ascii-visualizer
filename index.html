@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <title>audio visualizer !! (*/ω＼*)</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
+    
     <input type = "file" id="file" accept="audio/*">
     <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
+    <canvas id="canvas" width="600" height="400"></canvas>
 
     <script>
         const file=document.getElementById('file');
@@ -37,7 +40,7 @@
 
                 source.connect(analyzer);
                 analyzer.connect(audioCtx.destination);
-                analyzer.fftSize = 128;
+                analyzer.fftSize = 64;
                 data = new Uint8Array(analyzer.frequencyBinCount);
                 draw();
             }
@@ -48,20 +51,26 @@
         function draw() {
             analyzer.getByteFrequencyData(data);
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            const barWidth = canvas.width / data.length;
-            for (let i = 0; i < data.length; i++) {
-                const height = data[i];
-                ctx.fillRect(
-                    i*barWidth,
-                    canvas.height - height,
-                    barWidth-1,
-                    height
-                );
+            const characters = ['.', 'o', 'O', '0', '+', '#', '@'];
+            const finalwidth =canvas.width / data.length;
+
+            ctx.font = "16px monospace";
+
+            for (let i=0; i <data.length; i++) {
+                const height = (data[i] / 255) * 155;
+                const index = Math.floor(data[i]/255 * (characters.length - 1));
+                ctx.fillStyle = "green";
+                for (let y=0; y< height; y += 18) {
+                    ctx.fillText(
+                        characters[index],
+                        i * finalwidth + finalwidth/2,
+                        canvas.height-y
+                    );
+                }
             }
 
             requestAnimationFrame(draw);
         }
-
     </script>
 
 
