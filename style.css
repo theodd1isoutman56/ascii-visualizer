@@ -1,3 +1,7 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
 body {
     text-align: center;
     display: flex;
@@ -5,6 +9,42 @@ body {
     align-items: center;
     justify-content: center;
     margin-top: 460px;
-    background-color: rgb(26, 26, 26);
+    background-image:url(asciivisualizer.png);
     color: green;
+    background-size: cover;
+    text-transform:capitalize;
+}   
+
+input[type="file"] {
+    color: green;      
+    font-family: "Press Start 2P", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 12px;
+}
+
+input[type="file"]::file-selector-button {
+    background-color: green;
+    color: white;
+    padding: 10px 10px;
+    font-family: "Press Start 2P", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 2000px;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: darkgreen;
+}
+
+canvas {
+    border: 5px solid gray;
+    border-radius:  10px;
+    padding-bottom:  0px;
+    overflow: hidden;
+    padding-right: 10px;
+    background-color: black
+
 }

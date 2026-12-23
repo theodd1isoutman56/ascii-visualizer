@@ -10,7 +10,11 @@
 
     
     <input type = "file" id="file" accept="audio/*">
+    <br>
+    <br>
     <audio id="audio" controls></audio>
+    <br>
+    <br>
     <canvas id="canvas" width="600" height="400"></canvas>
 
     <script>
@@ -53,18 +57,20 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const characters = ['.', 'o', 'O', '0', '+', '#', '@'];
             const finalwidth =canvas.width / data.length;
+            const space = 10;
+            ctx.textAlign = "center"
 
-            ctx.font = "16px monospace";
+            ctx.font = `${(finalwidth - space) / 0.6}px "Press Start 2P"`;
 
             for (let i=0; i <data.length; i++) {
-                const height = (data[i] / 255) * 155;
+                const height = (data[i] / 255) * 280;
                 const index = Math.floor(data[i]/255 * (characters.length - 1));
                 ctx.fillStyle = "green";
                 for (let y=0; y< height; y += 18) {
                     ctx.fillText(
-                        characters[index],
-                        i * finalwidth + finalwidth/2,
-                        canvas.height-y
+                    characters[index],
+                     i * finalwidth + finalwidth / 2,
+                     canvas.height - y
                     );
                 }
             }
